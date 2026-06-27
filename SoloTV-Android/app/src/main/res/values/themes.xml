@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.SoloTV" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.SoloTV" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">#0c0d14</item>
+        <item name="android:navigationBarColor">#0c0d14</item>
+    </style>
 </resources>

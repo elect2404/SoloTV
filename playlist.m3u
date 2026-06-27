@@ -1,6 +1,4 @@
 #EXTM3U
-#EXTINF:-1 tvg-id="WGRZ (NBC 2 Buffalo)" tvg-name="WGRZ (NBC 2 Buffalo)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/WGRZ_logo.svg/512px-WGRZ_logo.svg.png" group-title="undefined",WGRZ (NBC 2 Buffalo)
-https://livevideo01.wgrz.com/hls/live/2016286/elvs/live.m3u8
 #EXTINF:-1 tvg-id="FOX 5 New York" tvg-name="FOX 5 New York" tvg-logo="https://www.cxtv.com.br/img/Tvs/Logo/webp-l/1156d58fd654f63ab31a9502a534cef9.webp" group-title="undefined",FOX 5 New York
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wnyw-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="News12+ New York" tvg-name="News12+ New York" tvg-logo="./logos/news12-new-york.webp" group-title="undefined",News12+ New York
@@ -21,6 +19,8 @@ https://d368vp0qqzvkid.cloudfront.net/manifest/3fec3e5cac39a52b2132f9c66c83dae04
 https://rt-esp.rttv.com/live/rtesp/playlist_800Kb.m3u8
 #EXTINF:-1 tvg-id="DW - German" tvg-name="DW - German" tvg-logo="https://www.cxtv.com.br/img/Tvs/Logo/webp-l/dd20dc7ce12901f45a5f100a4cc97032.webp" group-title="undefined",DW - German
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
+#EXTINF:-1 tvg-id="WGRZ (NBC 2 Buffalo)" tvg-name="WGRZ (NBC 2 Buffalo)" tvg-logo="./logos/wgrz.svg" group-title="undefined",WGRZ (NBC 2 Buffalo)
+https://livevideo01.wgrz.com/hls/live/2016286/elvs/live.m3u8
 #EXTINF:-1 tvg-id="Channel 13 Israel" tvg-name="Channel 13 Israel" tvg-logo="https://www.cxtv.com.br/img/Tvs/Logo/webp-l/04f11e34700f1f415d2e631764d7bbae.webp" group-title="undefined",Channel 13 Israel
 https://d2xg1g9o5vns8m.cloudfront.net/out/v1/66d4ac8748ce4a9298b4e40e48d1ae2f/index_3.m3u8
 #EXTINF:-1 tvg-id="ABC News" tvg-name="ABC News" tvg-logo="https://www.cxtv.com.br/img/Tvs/Logo/webp-l/ec432b3a9f86ac0b68d68ce11c20dd99.webp" group-title="undefined",ABC News

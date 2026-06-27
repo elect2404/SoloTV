@@ -19,15 +19,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Enable immersive full-screen mode (hides system status bar & navigation bar)
-        window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                or View.SYSTEM_UI_FLAG_FULLSCREEN
-        )
+
 
         webView = WebView(this).apply {
             settings.apply {
@@ -55,9 +47,19 @@ class MainActivity : ComponentActivity() {
             // Enable focusing for Android TV D-Pad/remote navigation
             isFocusable = true
             isFocusableInTouchMode = true
+
+            addJavascriptInterface(object {
+                @android.webkit.JavascriptInterface
+                fun exitApp() {
+                    runOnUiThread {
+                        finish()
+                    }
+                }
+            }, "Android")
         }
 
         setContentView(webView)
+        hideSystemUI()
         webView.loadUrl("https://elect2404.github.io/SoloTV/")
 
         // Native back button intercepts to go back in WebView history
@@ -70,6 +72,24 @@ class MainActivity : ComponentActivity() {
                 }
             }
         })
+    }
+    private fun hideSystemUI() {
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = (
+                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                or View.SYSTEM_UI_FLAG_FULLSCREEN
+        )
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            hideSystemUI()
+        }
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {

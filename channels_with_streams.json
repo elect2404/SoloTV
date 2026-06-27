@@ -1,17 +1,5 @@
 [
     {
-        "id": "WGRZ.us",
-        "name": "WGRZ (NBC 2 Buffalo)",
-        "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/WGRZ_logo.svg/512px-WGRZ_logo.svg.png",
-        "local_logo": null,
-        "stream_url": "https://livevideo01.wgrz.com/hls/live/2016286/elvs/live.m3u8",
-        "page_url": "https://www.wgrz.com/",
-        "source": "globoview:estados-unidos:noticias",
-        "categories": [
-            "news"
-        ]
-    },
-    {
         "name": "FOX 5 New York",
         "logo": "https://www.cxtv.com.br/img/Tvs/Logo/webp-l/1156d58fd654f63ab31a9502a534cef9.webp",
         "stream_url": "https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wnyw-lgus/playlist.m3u8",
@@ -82,6 +70,18 @@
         "stream_url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
         "page_url": "https://www.cxtvenvivo.com/tv-en-vivo/dw-deutsche-welle",
         "source": "category:noticias"
+    },
+    {
+        "id": "WGRZ.us",
+        "name": "WGRZ (NBC 2 Buffalo)",
+        "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/WGRZ_%282011%29.svg/512px-WGRZ_%282011%29.svg.png",
+        "local_logo": "./logos/wgrz.svg",
+        "stream_url": "https://livevideo01.wgrz.com/hls/live/2016286/elvs/live.m3u8",
+        "page_url": "https://www.wgrz.com/",
+        "source": "globoview:estados-unidos:noticias",
+        "categories": [
+            "news"
+        ]
     },
     {
         "name": "Channel 13 Israel",
