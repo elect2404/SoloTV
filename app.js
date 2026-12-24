@@ -606,7 +606,10 @@ document.addEventListener('DOMContentLoaded', () => {
         isPlayerHistoryPushed = true;
 
         // Play stream URL (.m3u8 HLS stream)
-        const streamUrl = ch.stream_url;
+        const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+        const streamUrl = (ch.use_proxy && isLocalhost)
+            ? `/hls-proxy?url=${encodeURIComponent(ch.stream_url)}`
+            : ch.stream_url;
         
         if (Hls.isSupported()) {
             if (hlsPlayer) {
