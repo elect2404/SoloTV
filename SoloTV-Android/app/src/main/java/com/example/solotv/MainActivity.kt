@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
+import android.webkit.ServiceWorkerClient
+import android.webkit.ServiceWorkerController
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -27,6 +29,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
 
+
+        // Also intercept Service Worker requests (API 24+) so cdn.teveo.cu is always proxied
+        ServiceWorkerController.getInstance().setServiceWorkerClient(object : ServiceWorkerClient() {
+            override fun shouldInterceptRequest(request: WebResourceRequest?): WebResourceResponse? {
+                val uri = request?.url ?: return null
+                if (uri.host.equals("cdn.teveo.cu", ignoreCase = true)) {
+                    return proxyTeveoRequest(uri.toString(), request.method ?: "GET")
+                }
+                return null
+            }
+        })
 
         webView = WebView(this).apply {
             settings.apply {
@@ -144,9 +157,18 @@ class MainActivity : ComponentActivity() {
                 urlStr.contains(".ts", ignoreCase = true) -> "video/mp2t"
                 else -> conn.contentType?.substringBefore(";")?.trim() ?: "application/octet-stream"
             }
-            val encoding = if (mimeType.contains("mpegurl") || mimeType.startsWith("text/")) "utf-8" else null
+            val isPlaylist = mimeType.contains("mpegurl") || urlStr.contains(".m3u8", ignoreCase = true)
+            val encoding = if (isPlaylist || mimeType.startsWith("text/")) "utf-8" else null
 
-            WebResourceResponse(mimeType, encoding, code, reason, corsHeaders, finalStream)
+            val responseStream = if (isPlaylist) {
+                val bytes = finalStream.use { it.readBytes() }
+                conn.disconnect()
+                ByteArrayInputStream(bytes)
+            } else {
+                finalStream
+            }
+
+            WebResourceResponse(mimeType, encoding, code, reason, corsHeaders, responseStream)
         } catch (_: Exception) {
             null
         }

@@ -30,12 +30,13 @@
     "name": "Cubavisión Internacional",
     "logo": "https://cdn.teveo.cu/media/live/video/poster-HD-94H6Bg294XcxkEVV.jpg",
     "local_logo": null,
-    "stream_url": "http://90.183.52.46:4000/play/a04a/index.m3u8",
+    "stream_url": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:gppfydfzpSUn9Udy.stream/playlist.m3u8",
     "page_url": "https://teveo.cu/live/video/AKDdWvMTYzfsfnNJ",
     "source": "cuba:internacional",
     "categories": [
       "general"
-    ]
+    ],
+    "use_proxy": true
   },
   {
     "id": "PrensaLatinaTV.cu",
