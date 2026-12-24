@@ -606,10 +606,18 @@ document.addEventListener('DOMContentLoaded', () => {
         isPlayerHistoryPushed = true;
 
         // Play stream URL (.m3u8 HLS stream)
+        // Opcional para la versión web en GitHub Pages: pega aquí la URL de tu Cloudflare Worker (ver cloudflare-worker.js)
+        const REMOTE_PROXY_URL = '';
         const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-        const streamUrl = (ch.use_proxy && isLocalhost)
-            ? `/hls-proxy?url=${encodeURIComponent(ch.stream_url)}`
-            : ch.stream_url;
+        const isAndroidApp = Boolean(window.Android);
+        let streamUrl = ch.stream_url;
+        if (ch.use_proxy && !isAndroidApp) {
+            if (isLocalhost) {
+                streamUrl = `/hls-proxy?url=${encodeURIComponent(ch.stream_url)}`;
+            } else if (REMOTE_PROXY_URL) {
+                streamUrl = `${REMOTE_PROXY_URL}?url=${encodeURIComponent(ch.stream_url)}`;
+            }
+        }
         
         if (Hls.isSupported()) {
             if (hlsPlayer) {

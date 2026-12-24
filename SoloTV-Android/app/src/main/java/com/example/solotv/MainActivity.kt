@@ -5,11 +5,18 @@ import android.os.Bundle
 import android.view.KeyEvent
 import android.view.View
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import java.io.BufferedInputStream
+import java.io.ByteArrayInputStream
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.zip.GZIPInputStream
 
 class MainActivity : ComponentActivity() {
 
@@ -39,6 +46,17 @@ class MainActivity : ComponentActivity() {
                 override fun shouldOverrideUrlLoading(view: WebView?, url: String?): Boolean {
                     view?.loadUrl(url ?: "")
                     return true
+                }
+
+                override fun shouldInterceptRequest(
+                    view: WebView?,
+                    request: WebResourceRequest?
+                ): WebResourceResponse? {
+                    val uri = request?.url ?: return super.shouldInterceptRequest(view, request)
+                    if (uri.host.equals("cdn.teveo.cu", ignoreCase = true)) {
+                        return proxyTeveoRequest(uri.toString(), request.method ?: "GET")
+                    }
+                    return super.shouldInterceptRequest(view, request)
                 }
             }
             
@@ -73,6 +91,67 @@ class MainActivity : ComponentActivity() {
             }
         })
     }
+    private fun proxyTeveoRequest(urlStr: String, method: String): WebResourceResponse? {
+        val corsHeaders = mutableMapOf(
+            "Access-Control-Allow-Origin" to "*",
+            "Access-Control-Allow-Methods" to "GET, OPTIONS",
+            "Access-Control-Allow-Headers" to "*",
+            "Cache-Control" to "no-cache"
+        )
+
+        if (method.equals("OPTIONS", ignoreCase = true)) {
+            return WebResourceResponse(
+                "text/plain",
+                "utf-8",
+                200,
+                "OK",
+                corsHeaders,
+                ByteArrayInputStream(ByteArray(0))
+            )
+        }
+
+        return try {
+            val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
+                requestMethod = "GET"
+                instanceFollowRedirects = true
+                connectTimeout = 12000
+                readTimeout = 15000
+                setRequestProperty("Referer", "https://teveo.cu/")
+                setRequestProperty("Origin", "https://teveo.cu")
+                setRequestProperty(
+                    "User-Agent",
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                )
+            }
+
+            val code = conn.responseCode
+            val reason = conn.responseMessage?.takeIf { it.isNotBlank() } ?: "OK"
+            val rawStream = if (code in 200..299) conn.inputStream else (conn.errorStream ?: ByteArrayInputStream(ByteArray(0)))
+            val buffered = BufferedInputStream(rawStream)
+
+            // Detect gzip either by Content-Encoding header or 0x1F 0x8B magic bytes
+            buffered.mark(2)
+            val b1 = buffered.read()
+            val b2 = buffered.read()
+            buffered.reset()
+
+            val isGzip = (conn.contentEncoding?.contains("gzip", ignoreCase = true) == true) ||
+                (b1 == 0x1F && b2 == 0x8B)
+            val finalStream = if (isGzip) GZIPInputStream(buffered) else buffered
+
+            val mimeType = when {
+                urlStr.contains(".m3u8", ignoreCase = true) -> "application/vnd.apple.mpegurl"
+                urlStr.contains(".ts", ignoreCase = true) -> "video/mp2t"
+                else -> conn.contentType?.substringBefore(";")?.trim() ?: "application/octet-stream"
+            }
+            val encoding = if (mimeType.contains("mpegurl") || mimeType.startsWith("text/")) "utf-8" else null
+
+            WebResourceResponse(mimeType, encoding, code, reason, corsHeaders, finalStream)
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     private fun hideSystemUI() {
         @Suppress("DEPRECATION")
         window.decorView.systemUiVisibility = (
