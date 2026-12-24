@@ -30,12 +30,13 @@ class MainActivity : ComponentActivity() {
 
 
 
-        // Also intercept Service Worker requests (API 24+) so cdn.teveo.cu is always proxied
+        // Also intercept Service Worker requests (API 24+) so cdn.teveo.cu and tv.picta.cu are always proxied
         ServiceWorkerController.getInstance().setServiceWorkerClient(object : ServiceWorkerClient() {
             override fun shouldInterceptRequest(request: WebResourceRequest?): WebResourceResponse? {
                 val uri = request?.url ?: return null
-                if (uri.host.equals("cdn.teveo.cu", ignoreCase = true)) {
-                    return proxyTeveoRequest(uri.toString(), request.method ?: "GET")
+                val host = uri.host ?: return null
+                if (host.equals("cdn.teveo.cu", ignoreCase = true) || host.equals("tv.picta.cu", ignoreCase = true)) {
+                    return proxyCubanStreamRequest(uri.toString(), host, request.method ?: "GET")
                 }
                 return null
             }
@@ -66,8 +67,9 @@ class MainActivity : ComponentActivity() {
                     request: WebResourceRequest?
                 ): WebResourceResponse? {
                     val uri = request?.url ?: return super.shouldInterceptRequest(view, request)
-                    if (uri.host.equals("cdn.teveo.cu", ignoreCase = true)) {
-                        return proxyTeveoRequest(uri.toString(), request.method ?: "GET")
+                    val host = uri.host ?: return super.shouldInterceptRequest(view, request)
+                    if (host.equals("cdn.teveo.cu", ignoreCase = true) || host.equals("tv.picta.cu", ignoreCase = true)) {
+                        return proxyCubanStreamRequest(uri.toString(), host, request.method ?: "GET")
                     }
                     return super.shouldInterceptRequest(view, request)
                 }
@@ -104,7 +106,7 @@ class MainActivity : ComponentActivity() {
             }
         })
     }
-    private fun proxyTeveoRequest(urlStr: String, method: String): WebResourceResponse? {
+    private fun proxyCubanStreamRequest(urlStr: String, host: String, method: String): WebResourceResponse? {
         val corsHeaders = mutableMapOf(
             "Access-Control-Allow-Origin" to "*",
             "Access-Control-Allow-Methods" to "GET, OPTIONS",
@@ -123,14 +125,18 @@ class MainActivity : ComponentActivity() {
             )
         }
 
+        val isPicta = host.equals("tv.picta.cu", ignoreCase = true)
+        val referer = if (isPicta) "https://www.picta.cu/" else "https://teveo.cu/"
+        val origin = if (isPicta) "https://www.picta.cu" else "https://teveo.cu"
+
         return try {
             val conn = (URL(urlStr).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
                 instanceFollowRedirects = true
                 connectTimeout = 12000
                 readTimeout = 15000
-                setRequestProperty("Referer", "https://teveo.cu/")
-                setRequestProperty("Origin", "https://teveo.cu")
+                setRequestProperty("Referer", referer)
+                setRequestProperty("Origin", origin)
                 setRequestProperty(
                     "User-Agent",
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"

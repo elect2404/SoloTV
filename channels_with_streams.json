@@ -3,7 +3,7 @@
     "id": "Cubavision.cu",
     "name": "Cubavisión",
     "logo": "https://cdn.teveo.cu/media/live/video/poster-HD-g8v7bvKyPbXGHSJH.jpg",
-    "local_logo": null,
+    "local_logo": "./logos/cubavision.webp",
     "stream_url": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:9KJTMRBAm2BbnsYK.stream/playlist.m3u8",
     "page_url": "https://teveo.cu/live/video/G9bkUAyaJDwyJh5S",
     "source": "cuba:teveo",
@@ -29,7 +29,7 @@
     "id": "CubavisionInternacional.cu",
     "name": "Cubavisión Internacional",
     "logo": "https://cdn.teveo.cu/media/live/video/poster-HD-94H6Bg294XcxkEVV.jpg",
-    "local_logo": null,
+    "local_logo": "./logos/cubavision-internacional.webp",
     "stream_url": "https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:gppfydfzpSUn9Udy.stream/playlist.m3u8",
     "page_url": "https://teveo.cu/live/video/AKDdWvMTYzfsfnNJ",
     "source": "cuba:internacional",
@@ -49,6 +49,90 @@
     "categories": [
       "news"
     ]
+  },
+  {
+    "id": "TeleRebelde.cu",
+    "name": "Tele Rebelde (Solo Cuba)",
+    "logo": "https://cdn.teveo.cu/media/live/video/poster-HD-cbe5zatNY9SUcr6x.jpg",
+    "local_logo": "./logos/tele-rebelde.webp",
+    "stream_url": "https://cdn.teveo.cu/live/video/8uAFHKPD2sWTEJdS/ngrp:rT9fDMXXb9ZkBNN9.stream/playlist.m3u8",
+    "page_url": "https://teveo.cu/live/video/zeZmyVqvdkR4GWRu",
+    "source": "cuba:deportes:teveo",
+    "categories": [
+      "sports"
+    ],
+    "use_proxy": true,
+    "cuba_only": true
+  },
+  {
+    "id": "Multivision.cu",
+    "name": "Multivisión (Solo Cuba)",
+    "logo": "https://cdn.teveo.cu/media/live/video/poster-HD-F5TeKgnD2tWRTsp9.jpg",
+    "local_logo": "./logos/multivision.webp",
+    "stream_url": "https://cdn.teveo.cu/live/video/8uAFHKPD2sWTEJdS/ngrp:thoi7waiSheeshahce.stream/playlist.m3u8",
+    "page_url": "https://teveo.cu/live/video/ubXyE5z29hgjJHSH",
+    "source": "cuba:peliculas:teveo",
+    "categories": [
+      "movies"
+    ],
+    "use_proxy": true,
+    "cuba_only": true
+  },
+  {
+    "id": "CanalEducativo.cu",
+    "name": "Canal Educativo (Solo Cuba)",
+    "logo": "https://i.imgur.com/huBxZpP.png",
+    "local_logo": "./logos/canal-educativo.webp",
+    "stream_url": "https://tv.picta.cu/educativo/educativo_0.m3u8",
+    "page_url": "https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/canal-educativo",
+    "source": "cuba:picta",
+    "categories": [
+      "general"
+    ],
+    "use_proxy": true,
+    "cuba_only": true
+  },
+  {
+    "id": "CanalEducativo2.cu",
+    "name": "Canal Educativo 2 (Solo Cuba)",
+    "logo": "https://i.imgur.com/nOl3H5X.png",
+    "local_logo": "./logos/canal-educativo-2.webp",
+    "stream_url": "https://tv.picta.cu/educativo2/educativo2_0.m3u8",
+    "page_url": "https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/canal-educativo-2",
+    "source": "cuba:picta",
+    "categories": [
+      "general"
+    ],
+    "use_proxy": true,
+    "cuba_only": true
+  },
+  {
+    "id": "CanalClave.cu",
+    "name": "Canal Clave (Solo Cuba)",
+    "logo": "https://i.imgur.com/7tMkA4Z.png",
+    "local_logo": "./logos/canal-clave.webp",
+    "stream_url": "https://tv.picta.cu/clave/clave_0.m3u8",
+    "page_url": "https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/clave",
+    "source": "cuba:picta",
+    "categories": [
+      "general"
+    ],
+    "use_proxy": true,
+    "cuba_only": true
+  },
+  {
+    "id": "CanalHabana.cu",
+    "name": "Canal Habana (Solo Cuba)",
+    "logo": "https://i.imgur.com/0EUc52w.png",
+    "local_logo": "./logos/canal-habana.webp",
+    "stream_url": "https://tv.picta.cu/infantil/infantil_0.m3u8",
+    "page_url": "https://www.tvcubana.icrt.cu/cartelera-de-la-tv-cubana/canal-habana",
+    "source": "cuba:picta",
+    "categories": [
+      "general"
+    ],
+    "use_proxy": true,
+    "cuba_only": true
   },
   {
     "name": "FOX 5 New York",

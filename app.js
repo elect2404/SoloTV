@@ -591,6 +591,12 @@ document.addEventListener('DOMContentLoaded', () => {
         // Open Modal
         playerModal.classList.add('active');
         playerError.style.display = 'none';
+        const errorTextEl = playerError.querySelector('p');
+        if (errorTextEl) {
+            errorTextEl.innerText = ch.cuba_only
+                ? 'Este canal solo se ve desde Cuba (requiere conexión dentro de Cuba).'
+                : t.channelError;
+        }
         modalHeader.classList.remove('overlay-hidden');
 
         // Focus close button inside modal for D-pad navigation

@@ -8,9 +8,35 @@ https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:9KJTMRBAm2BbnsYK.stream/pl
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
 https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:CKZ3s6Wuv4gDjndG.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="Cubavisión Internacional" tvg-name="Cubavisión Internacional" tvg-logo="https://cdn.teveo.cu/media/live/video/poster-HD-94H6Bg294XcxkEVV.jpg" group-title="general",Cubavisión Internacional
-http://90.183.52.46:4000/play/a04a/index.m3u8
+#EXTVLCOPT:http-referrer=https://teveo.cu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://cdn.teveo.cu/live/video/A36pWmuWvZBQskuZ/ngrp:gppfydfzpSUn9Udy.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="Prensa Latina TV" tvg-name="Prensa Latina TV" tvg-logo="https://i.imgur.com/jbm2S9O.jpg" group-title="news",Prensa Latina TV
 https://eu1.servers10.com:8081/8192/index.m3u8
+#EXTINF:-1 tvg-id="Tele Rebelde (Solo Cuba)" tvg-name="Tele Rebelde (Solo Cuba)" tvg-logo="https://cdn.teveo.cu/media/live/video/poster-HD-cbe5zatNY9SUcr6x.jpg" group-title="sports",Tele Rebelde (Solo Cuba)
+#EXTVLCOPT:http-referrer=https://teveo.cu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://cdn.teveo.cu/live/video/8uAFHKPD2sWTEJdS/ngrp:rT9fDMXXb9ZkBNN9.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="Multivisión (Solo Cuba)" tvg-name="Multivisión (Solo Cuba)" tvg-logo="https://cdn.teveo.cu/media/live/video/poster-HD-F5TeKgnD2tWRTsp9.jpg" group-title="movies",Multivisión (Solo Cuba)
+#EXTVLCOPT:http-referrer=https://teveo.cu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://cdn.teveo.cu/live/video/8uAFHKPD2sWTEJdS/ngrp:thoi7waiSheeshahce.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="Canal Educativo (Solo Cuba)" tvg-name="Canal Educativo (Solo Cuba)" tvg-logo="https://i.imgur.com/huBxZpP.png" group-title="general",Canal Educativo (Solo Cuba)
+#EXTVLCOPT:http-referrer=https://www.picta.cu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://tv.picta.cu/educativo/educativo_0.m3u8
+#EXTINF:-1 tvg-id="Canal Educativo 2 (Solo Cuba)" tvg-name="Canal Educativo 2 (Solo Cuba)" tvg-logo="https://i.imgur.com/nOl3H5X.png" group-title="general",Canal Educativo 2 (Solo Cuba)
+#EXTVLCOPT:http-referrer=https://www.picta.cu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://tv.picta.cu/educativo2/educativo2_0.m3u8
+#EXTINF:-1 tvg-id="Canal Clave (Solo Cuba)" tvg-name="Canal Clave (Solo Cuba)" tvg-logo="https://i.imgur.com/7tMkA4Z.png" group-title="general",Canal Clave (Solo Cuba)
+#EXTVLCOPT:http-referrer=https://www.picta.cu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://tv.picta.cu/clave/clave_0.m3u8
+#EXTINF:-1 tvg-id="Canal Habana (Solo Cuba)" tvg-name="Canal Habana (Solo Cuba)" tvg-logo="https://i.imgur.com/0EUc52w.png" group-title="general",Canal Habana (Solo Cuba)
+#EXTVLCOPT:http-referrer=https://www.picta.cu/
+#EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36
+https://tv.picta.cu/infantil/infantil_0.m3u8
 #EXTINF:-1 tvg-id="FOX 5 New York" tvg-name="FOX 5 New York" tvg-logo="https://www.cxtv.com.br/img/Tvs/Logo/webp-l/1156d58fd654f63ab31a9502a534cef9.webp" group-title="General",FOX 5 New York
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg00488-foxdigital-wnyw-lgus/playlist.m3u8
 #EXTINF:-1 tvg-id="TV Martí" tvg-name="TV Martí" tvg-logo="https://raw.githubusercontent.com/elect2404/frecuencia-cubana/main/img/tv_marti.webp" group-title="Cuba",TV Martí

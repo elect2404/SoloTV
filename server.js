@@ -7,7 +7,7 @@ const { URL } = require('url');
 
 const PORT = 8081;
 const ROOT_DIR = __dirname;
-const ALLOWED_HOSTS = new Set(['cdn.teveo.cu']);
+const ALLOWED_HOSTS = new Set(['cdn.teveo.cu', 'tv.picta.cu']);
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -38,11 +38,12 @@ function proxyRequest(targetUrlStr, res) {
         return;
     }
 
+    const isPicta = targetUrl.hostname === 'tv.picta.cu';
     const client = targetUrl.protocol === 'https:' ? https : http;
     const req = client.get(targetUrl, {
         headers: {
-            'Referer': 'https://teveo.cu/',
-            'Origin': 'https://teveo.cu',
+            'Referer': isPicta ? 'https://www.picta.cu/' : 'https://teveo.cu/',
+            'Origin': isPicta ? 'https://www.picta.cu' : 'https://teveo.cu',
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
             'Accept-Encoding': 'identity'
         },

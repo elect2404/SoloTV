@@ -2,7 +2,7 @@
 // 1. Entra a https://dash.cloudflare.com -> Workers & Pages -> Create Worker -> pega este código y haz Deploy.
 // 2. Copia la URL de tu Worker (ej. https://solotv-proxy.tu-usuario.workers.dev) y pégala en REMOTE_PROXY_URL dentro de app.js.
 
-const ALLOWED_HOSTS = new Set(['cdn.teveo.cu']);
+const ALLOWED_HOSTS = new Set(['cdn.teveo.cu', 'tv.picta.cu']);
 
 export default {
   async fetch(request) {
@@ -34,10 +34,11 @@ export default {
       return new Response('Host not allowed', { status: 403 });
     }
 
+    const isPicta = targetUrl.hostname === 'tv.picta.cu';
     const upstream = await fetch(targetUrl.toString(), {
       headers: {
-        'Referer': 'https://teveo.cu/',
-        'Origin': 'https://teveo.cu',
+        'Referer': isPicta ? 'https://www.picta.cu/' : 'https://teveo.cu/',
+        'Origin': isPicta ? 'https://www.picta.cu' : 'https://teveo.cu',
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
       }
     });
